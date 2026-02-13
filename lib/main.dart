@@ -5,8 +5,14 @@ import 'package:primeira_aula/formulario_produto.dart';
 import 'package:primeira_aula/my_change_notifier.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:supabase_flutter/supabase_flutter.dart';
 void main() async {
+
+  WidgetsFlutterBinding.ensureInitialized();
+ await Supabase.initialize(
+    url: 'https://bagbiwvugmiaefaksruo.supabase.co',
+    anonKey: 'sb_publishable_m637U8RyfsOA-vJCrCwtBg_ii9OFT6r',
+  );
   // final preferences = await SharedPreferences.getInstance();
   // print(preferences.getString('teste'));
 

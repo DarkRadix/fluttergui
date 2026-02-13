@@ -11,6 +11,16 @@ class Carrinho extends StatefulWidget {
 }
 
 class _CarrinhoState extends State<Carrinho> {
+@override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      context.read<MyChangeNotifier>().fetchProductsFromSupabase();
+  },
+  );
+  }
+
   @override
   Widget build(BuildContext context) {
     MyChangeNotifier myChangeNotifier = context.read();
